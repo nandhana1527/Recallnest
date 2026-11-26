@@ -1,0 +1,99 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>System Status Checker</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            text-align: center;
+            margin-top: 100px;
+        }
+
+        #banner {
+            padding: 20px;
+            color: white;
+            background-color: blue;
+            font-size: 22px;
+            margin: 20px;
+        }
+
+        button {
+            padding: 12px 20px;
+            background-color: black;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>System Status Checker</h1>
+
+    <div id="banner">
+        Welcome! System is ready.
+    </div>
+
+    <button onclick="checkStatus()">
+        Check System Status
+    </button>
+
+    <script>
+
+        // Arrow function to update banner
+        const updateBanner = (message, color) => {
+            document.getElementById("banner").innerHTML = message;
+
+            document.getElementById("banner").style.backgroundColor = color;
+        };
+
+        // Display welcome message when page loads
+        window.onload = () => {
+            alert("Welcome to System Status Checker!");
+        };
+
+        // Promise to check system status
+        const checkSystem = () => {
+
+            return new Promise((resolve, reject) => {
+
+                setTimeout(() => {
+
+                    let status = Math.random() > 0.5;
+
+                    if (status) {
+                        resolve("System is Online");
+                    }
+                    else {
+                        reject("System is Offline");
+                    }
+
+                }, 2000);
+
+            });
+        };
+
+        // Function called when button is clicked
+        const checkStatus = () => {
+
+            // Display checking message
+            updateBanner("System is Checking...", "orange");
+
+            // Check status using Promise
+            checkSystem()
+                .then((message) => {
+                    updateBanner(message, "green");
+                })
+                .catch((error) => {
+                    updateBanner(error, "red");
+                });
+
+        };
+
+    </script>
+
+</body>
+</html>
